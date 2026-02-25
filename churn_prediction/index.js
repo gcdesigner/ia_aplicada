@@ -95,7 +95,11 @@ async function trainModel(inputShape) {
         activation: 'sigmoid'
     }));
     
-    model.compile({ optimizer: 'adam', loss: 'binaryCrossentropy', metrics: ['accuracy'] });
+    model.compile({ 
+        optimizer: 'adam', 
+        loss: 'binaryCrossentropy', 
+        metrics: ['accuracy'] 
+    });
     
     await model.fit(xs, ys, { 
         verbose: 0, 
@@ -123,19 +127,35 @@ const context = makeContext(users)
 const { xs, ys } = tensorModel(users, context)
 const model = await trainModel(xs.shape[1])
 
-const novoUsuario = [
-    0.2,    // tempo_assinatura_meses
+// model.summary();
+// const weights = model.getWeights();
+// weights.forEach(weight => weight.print());
+
+const bigChurnUserPotential = [
+    0.3,    // tempo_assinatura_meses
     0.1,    // uso_medio_mensal_horas
-    0.7,    // numero_chamados_suporte
-    0.6,    // atraso_pagamento_dias
-    0.5,    // ultima_interacao_dias
-    0.3,    // valor_mensal
-    1,      // plano: premium
+    1,    // numero_chamados_suporte
+    1,    // atraso_pagamento_dias
+    0.1,    // ultima_interacao_dias
+    0.2,    // valor_mensal
+    0,      // plano: premium
     0,      // plano: medium
-    0       // plano: basic
+    1       // plano: basic
 ];
 
-const predResult = await predictModel(model, novoUsuario);
+const smallChurnUserPotential = [
+    1,    // tempo_assinatura_meses
+    1,    // uso_medio_mensal_horas
+    0,    // numero_chamados_suporte
+    0,    // atraso_pagamento_dias
+    1,    // ultima_interacao_dias
+    1,    // valor_mensal
+    1,      // plano: premium
+    0,      // plano: medium
+    0      // plano: basic
+];
+
+const predResult = await predictModel(model, bigChurnUserPotential);
 
 // Probabilidade de cancelamento
 console.log(`Probabilidade de cancelamento: ${(predResult * 100).toFixed(2)}%`)

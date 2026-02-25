@@ -4,10 +4,13 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "et TF_CPP_MIN_LOG_LEVEL=2 && node --no-warnings --watch index.js",
+    "start": "set TF_CPP_MIN_LOG_LEVEL=2 && node --no-warnings --watch index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "@tensorflow/tfjs-node": "4.22"
+  }
 }
